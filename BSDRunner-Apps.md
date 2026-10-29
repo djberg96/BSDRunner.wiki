@@ -4,6 +4,8 @@ BSDRunner includes a collection of native-feeling Quickshell tools for running a
 
 These screenshots use the **Haas-Bioroid** theme.
 
+Machine-specific network values are blurred for privacy; the complete application interfaces remain visible.
+
 ## Welcome and theme switcher
 
 The welcome screen is the desktop's starting point: switch themes, open common applications, review key bindings, or bring up the power menu.
