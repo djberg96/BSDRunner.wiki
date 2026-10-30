@@ -14,7 +14,7 @@ The supporting desktop pieces include [Rofi for Wayland](https://davatorium.gith
 
 BSDRunner aims to be a small, composable Wayland desktop with a strong visual identity. Hyprland provides dynamic tiling and floating windows, workspaces and gestures, plus visual hooks for animated transitions, rounded borders, blur, and theme-driven colors. At the same time, it leaves room for BSDRunner to assemble its own bar, launcher, panels, and system tools from Waybar, Rofi, and Quickshell instead of adopting a full desktop environment.
 
-`swww` was added after the initial Hyprland setup, so it does not appear to have driven the original choice. It became a natural fit afterward: runtime wallpaper changes, transitions, animated-image support, and a scriptable interface all complement BSDRunner's themes and workspace-based wallpaper rotation.
+`swww` is a natural fit for that design: runtime wallpaper changes, transitions, animated-image support, and a scriptable interface all complement BSDRunner's themes and workspace-based wallpaper rotation.
 
 ## App guides
 
