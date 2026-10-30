@@ -1,0 +1,18 @@
+## BSDRunner Wiki
+
+- [Home](Home)
+- [Apps overview](BSDRunner-Apps)
+
+### App guides
+
+- [Welcome and Themes](Welcome-and-Themes)
+- [App Launcher](App-Launcher)
+- [Battery](Battery)
+- [Files](Files)
+- [Software](Software)
+- [Memory](Memory)
+- [DNS Cache](DNS-Cache)
+- [Network](Network)
+- [Firewall](Firewall)
+- [Jails](Jails)
+- [ZFS](ZFS)

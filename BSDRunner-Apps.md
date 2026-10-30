@@ -2,11 +2,13 @@
 
 BSDRunner includes a collection of native-feeling Quickshell tools for running a FreeBSD Hyprland desktop. They share the active BSDRunner theme and keep common desktop and system-management tasks close at hand.
 
+Each section links to a panel-by-panel guide with practical workflows and safety notes.
+
 These screenshots use the **Haas-Bioroid** theme.
 
 Machine-specific network values are blurred for privacy; the complete application interfaces remain visible.
 
-## Welcome and theme switcher
+## [Welcome and theme switcher](Welcome-and-Themes)
 
 The welcome screen is the desktop's starting point: switch themes, open common applications, review key bindings, or bring up the power menu.
 
@@ -16,47 +18,49 @@ The welcome screen is the desktop's starting point: switch themes, open common a
 
 The compact app launcher exposes BSDRunner tools alongside frequently used desktop applications. The battery popover shows charge state and lets the user choose the low-battery alert threshold.
 
+Detailed guides: [App Launcher](App-Launcher) and [Battery](Battery).
+
 | App launcher | Battery controls |
 | --- | --- |
 | ![BSDRunner app launcher](images/apps/app-launcher.png) | ![BSDRunner battery status and alert threshold controls](images/apps/battery.png) |
 
-## Files
+## [Files](Files)
 
 A lightweight file manager with places, breadcrumbs, filtering, directory creation, hidden-file controls, and sortable metadata.
 
 ![BSDRunner Files browsing the BSDRunner repository](images/apps/files.png)
 
-## Software
+## [Software](Software)
 
 The package browser brings the FreeBSD package catalog into the desktop. It supports browsing, filtering, package details, dependency display, installation, removal, targeted upgrades, and guarded upgrade-all transactions.
 
 ![BSDRunner Software browsing the FreeBSD package catalog](images/apps/software.png)
 
-## Memory
+## [Memory](Memory)
 
 The memory inspector groups processes by executable and reports private resident memory, process count, and CPU use without Linux-specific tooling.
 
 ![BSDRunner private resident memory inspector](images/apps/memory.png)
 
-## DNS cache
+## [DNS cache](DNS-Cache)
 
 The DNS tool manages the local Unbound cache, shows service and boot state, switches between network DNS and the local cache, restarts or flushes the resolver, and provides lookup testing.
 
 ![BSDRunner DNS cache status and controls](images/apps/dns-cache.png)
 
-## Network
+## [Network](Network)
 
 The network center combines Wi-Fi status and recovery, access-point scanning, diagnostics, event logs, network tools, and printer discovery in one application.
 
 ![BSDRunner network center](images/apps/network.png)
 
-## Firewall
+## [Firewall](Firewall)
 
 The PF application turns a desktop-oriented ruleset into readable controls for outbound access, unsolicited inbound blocking, diagnostics, IPv6 essentials, DHCP, local discovery, logging, and other protections. Changes are validated and confirmation-gated.
 
 ![BSDRunner PF desktop protection controls](images/apps/firewall.png)
 
-## Jails
+## [Jails](Jails)
 
 The beginner-focused Jails app presents native and Bastille jails as a readable inventory, explains the storage/userland/network/config/lifecycle model, and keeps guarded management actions close to the selected jail.
 
@@ -70,7 +74,7 @@ The guided creation flow walks through Bastille storage, the FreeBSD userland an
 | --- | --- |
 | ![BSDRunner guided basic-jail creation wizard](images/apps/jails-wizard.png) | ![BSDRunner Jails port forwarding and nginx service controls](images/apps/jails-services.png) |
 
-## ZFS
+## [ZFS](ZFS)
 
 The ZFS manager summarizes pool health, datasets, storage and encryption properties, recent snapshots, and dataset actions. Destructive operations remain confirmation-gated.
 

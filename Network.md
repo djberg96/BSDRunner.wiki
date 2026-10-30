@@ -1,0 +1,56 @@
+# Network
+
+The Network app combines Wi-Fi state, access-point discovery, recovery, diagnostic history, command-line-style tests, and printer discovery in one window.
+
+![BSDRunner network center](images/apps/network.png)
+
+Machine-specific values in this screenshot are blurred; the live app displays the actual interface, addresses, routes, BSSID, and resolver state.
+
+## Open it
+
+Choose **Network** in the App Launcher or run:
+
+```sh
+sh ~/.config/bsdrunner/scripts/bsdrunner-network.sh
+```
+
+## Header and recovery controls
+
+The status header summarizes the active interface and connection state. Adjacent cells show IPv4 address, default gateway, BSSID, channel, and band. **Refresh** rereads state, **Rescan** requests a new wireless scan, and **Restart Wi-Fi** performs the deliberately more disruptive recovery action.
+
+The Help dialog explains capability labels found in scan results, including RSN/WPA, HT/VHT/HE, WME, BSSLOAD, WPS, and related 802.11 terms.
+
+## Access Points panel
+
+Filter scan results by All, 2.4 GHz, 5 GHz, or Hotspots. Rows show SSID, BSSID, channel, band, signal, and pin state. Selecting an access point opens the join flow; **Join Other** permits manual SSID entry.
+
+Pinning associates a saved profile with a specific BSSID when a stable access point matters. Hover help explains whether a row or SSID is already pinned. The join dialog keeps SSID/BSSID context visible and collects the network password only for the requested connection action.
+
+## Right-side tabs
+
+### Events
+
+Shows recent network events and highlights timeouts, disconnects, and buffer errors. Use it after a rescan or recovery to understand what changed.
+
+### Diagnostics
+
+Summarizes DNS policy and its active resolvers, followed by preset checks. Each check reports hostname, expected classification, target, return code, and responding server.
+
+### Tools
+
+Provides Ping, Traceroute, Drill, and HTTP checks. Select a tool, enter its host or URL, run it, and read the output below. These are focused troubleshooting tools, not background monitoring.
+
+### Printers
+
+Combines mDNS/IPP discovery, configured CUPS queues, and raw IPP URIs. It also reports whether `avahi-browse`, `ippfind`, and `lpstat` are available. Discovered rows include protocol, address, model/capabilities, and an administration URL when advertised.
+
+## Suggested troubleshooting order
+
+1. Check the header for interface, address, gateway, and media state.
+2. Use **Refresh**, then **Rescan** if access points are stale.
+3. Read **Events** for a concrete failure.
+4. Use **Diagnostics** for resolver-policy problems.
+5. Run Ping, Drill, HTTP, or Traceroute from **Tools**.
+6. Use **Restart Wi-Fi** only after the read-only checks point to interface recovery.
+
+Back to the [BSDRunner Apps](BSDRunner-Apps) overview.
