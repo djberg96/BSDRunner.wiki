@@ -56,6 +56,18 @@ The PF application turns a desktop-oriented ruleset into readable controls for o
 
 ![BSDRunner PF desktop protection controls](images/apps/firewall.png)
 
+## Jails
+
+The beginner-focused Jails app presents native and Bastille jails as a readable inventory, explains the storage/userland/network/config/lifecycle model, and keeps guarded management actions close to the selected jail.
+
+![BSDRunner Jails inventory and beginner map](images/apps/jails-overview.png)
+
+The guided creation flow walks through Bastille storage, the FreeBSD userland and jail type, networking, configuration, and final lifecycle confirmation. Existing Bastille jails can also receive explicit outbound policies, port forwards, and allowlisted service management; the service view recognizes an existing host-to-jail mapping instead of suggesting a duplicate.
+
+| Guided jail creation | Port forwarding and nginx management |
+| --- | --- |
+| ![BSDRunner guided basic-jail creation wizard](images/apps/jails-wizard.png) | ![BSDRunner Jails port forwarding and nginx service controls](images/apps/jails-services.png) |
+
 ## ZFS
 
 The ZFS manager summarizes pool health, datasets, storage and encryption properties, recent snapshots, and dataset actions. Destructive operations remain confirmation-gated.
