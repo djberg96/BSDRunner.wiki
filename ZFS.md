@@ -34,11 +34,15 @@ For the selected dataset:
 
 ### Create Dataset dialog
 
+![BSDRunner ZFS Create Dataset dialog](images/apps/zfs-new-dataset.png)
+
 Choose a parent and enter a child name or nested path. The app can create missing parents in that relative path. Optional controls set mountpoint, quota, reservation, compression, atime, and recordsize; `inherit` preserves the parent's policy. Preset names include `jails` and `data`.
 
 Review the full resulting dataset name before confirming. The app validates names and option values before dispatching ZFS.
 
 ## Snapshot mode
+
+![BSDRunner ZFS snapshot browser and controls](images/apps/zfs-snapshots.png)
 
 The center panel lists snapshots for the selected dataset with creation time, used space, and referenced space. The right panel accepts an optional label or the `manual`, `before-update`, and `experiment` presets. If no label is supplied, BSDRunner creates a timestamp-oriented name.
 
