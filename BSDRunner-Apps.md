@@ -60,6 +60,8 @@ The PF application turns a desktop-oriented ruleset into readable controls for o
 
 The beginner-focused Jails app presents native and Bastille jails as a readable inventory, explains the storage/userland/network/config/lifecycle model, and keeps guarded management actions close to the selected jail.
 
+This demo inventory intentionally mixes existing native jails (`web` and `postgres`) with a Bastille-managed jail (`build`). BSDRunner can discover native jails and expose basic lifecycle actions for them, but the guided **Create Basic Jail** workflow requires Bastille; it does not create native jails when Bastille is absent.
+
 ![BSDRunner Jails inventory and beginner map](images/apps/jails-overview.png)
 
 The guided creation flow walks through Bastille storage, the FreeBSD userland and jail type, networking, configuration, and final lifecycle confirmation. Existing Bastille jails can also receive explicit outbound policies, port forwards, and allowlisted service management; the service view recognizes an existing host-to-jail mapping instead of suggesting a duplicate.
