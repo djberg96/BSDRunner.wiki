@@ -4,7 +4,7 @@ The Network app combines Wi-Fi state, access-point discovery, recovery, diagnost
 
 ![BSDRunner network center](images/apps/network.png)
 
-Machine-specific values in this screenshot are blurred; the live app displays the actual interface, addresses, routes, BSSID, and resolver state.
+Machine-specific values in these screenshots are obscured; the live app displays the actual interface, addresses, routes, BSSID, resolver state, tool targets, and discovered devices.
 
 ## Open it
 
@@ -34,13 +34,19 @@ Shows recent network events and highlights timeouts, disconnects, and buffer err
 
 ### Diagnostics
 
+![BSDRunner network diagnostics with machine-specific values redacted](images/apps/network-diagnostics.png)
+
 Summarizes DNS policy and its active resolvers, followed by preset checks. Each check reports hostname, expected classification, target, return code, and responding server.
 
 ### Tools
 
+![BSDRunner network tools with machine-specific values redacted](images/apps/network-tools.png)
+
 Provides Ping, Traceroute, Drill, and HTTP checks. Select a tool, enter its host or URL, run it, and read the output below. These are focused troubleshooting tools, not background monitoring.
 
 ### Printers
+
+![BSDRunner printer discovery with machine-specific values redacted](images/apps/network-printers.png)
 
 Combines mDNS/IPP discovery, configured CUPS queues, and raw IPP URIs. It also reports whether `avahi-browse`, `ippfind`, and `lpstat` are available. Discovered rows include protocol, address, model/capabilities, and an administration URL when advertised.
 
