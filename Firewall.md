@@ -40,11 +40,23 @@ The toggles describe policy rather than raw PF syntax:
 - IPv6 essentials;
 - DHCP address setup;
 - local mDNS discovery;
+- blocking application attempts to bypass local Unbound with plain DNS;
 - SSH from private LAN ranges;
 - optional Endlessh SSH tarpit;
 - blocked-attempt logging.
 
 Changing a toggle updates the managed profile state. Apply the profile to make pending policy current. The SSH tarpit remains disabled until LAN SSH is enabled and Endlessh is installed; when active it traps port 22 and moves real SSH to the displayed alternate port.
+
+## DNS leak protection
+
+**Block plain DNS bypasses** is enabled by default. After the profile is applied, PF rejects application-owned TCP and UDP traffic to port 53 while allowing local Unbound to resolve on the application's behalf. This prevents software from silently ignoring the system resolver and sending ordinary DNS to an arbitrary external server.
+
+The policy preserves two deliberate usability paths:
+
+- Unbound may use ordinary upstream DNS when the DNS Cache app's **Plain DNS** fallback is selected.
+- **Network DNS** may temporarily allow only the DHCP-provided resolvers needed by captive portals; **Local Cache** closes that exception and removes its states.
+
+Per-jail outbound policies similarly restrict each jail's DNS to its configured resolver. The Firewall app owns the policy toggle and profile application; the [DNS Cache](DNS-Cache) app's **Protection** tab shows live rule state, exceptions, counters, and an end-to-end test.
 
 ## Profile Summary and pflog Viewer
 

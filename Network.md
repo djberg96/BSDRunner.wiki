@@ -36,7 +36,9 @@ Shows recent network events and highlights timeouts, disconnects, and buffer err
 
 ![BSDRunner network diagnostics with machine-specific values redacted](images/apps/network-diagnostics.png)
 
-Summarizes DNS policy and its active resolvers, followed by preset checks. Each check reports hostname, expected classification, target, return code, and responding server.
+Summarizes connection-level DNS policy and its active resolvers, followed by preset checks. Each check reports hostname, expected classification, target, return code, and responding server.
+
+This tab diagnoses which resolver path the current network supplies; it does not configure PF enforcement or Unbound forwarding. Use the [Firewall](Firewall) app to enable or apply **Block plain DNS bypasses**, and use the [DNS Cache](DNS-Cache) app's **Protection** tab to inspect DoT, DNSSEC, temporary resolver exceptions, PF counters, jail policy, and the end-to-end protection test.
 
 ### Tools
 

@@ -1,6 +1,6 @@
 # DNS Cache
 
-The DNS Cache app explains and controls the laptop's local Unbound path: service state, boot state, active resolver, upstream forwarding, travel-network fallback, and lookup testing.
+The DNS Cache app explains and controls the laptop's local Unbound path: service state, boot state, active resolver, upstream forwarding, DNSSEC, firewall enforcement, travel-network fallback, and lookup testing.
 
 ![BSDRunner DNS cache status and controls](images/apps/dns-cache.png)
 
@@ -28,9 +28,9 @@ Actions are confirmation-gated:
 
 Unavailable or already-satisfied actions are dimmed.
 
-## Resolver panel
+## Overview tab
 
-The left panel explains the active resolution path:
+The Overview tab explains the active resolution path:
 
 - **Resolver** says whether `/etc/resolv.conf` points to localhost or external servers.
 - **System Nameservers** shows the addresses currently visible to applications.
@@ -43,6 +43,30 @@ Local router zones remain separate from public forwarding. Enabling encrypted fo
 
 Enter a hostname such as `freebsd.org` and choose **Test**. The result area shows the resolver command output or the most recent action message. This is the quickest way to distinguish “the service is running” from “lookups actually work.”
 
+## Protection tab
+
+The Protection tab joins the resolver and firewall views without exposing raw PF or Unbound configuration.
+
+![BSDRunner DNS resolver path and firewall enforcement](images/apps/dns-protection.png)
+
+**Resolver Path** reports:
+
+- whether applications are using the local `127.0.0.1` / `::1` resolver;
+- whether public forwarding is ordinary DNS or certificate-verified DNS-over-TLS;
+- the number of currently open DoT connections—`configured · idle` is normal when Unbound has no upstream socket open;
+- whether the DNSSEC root trust anchor is configured.
+
+**Firewall Enforcement** reports:
+
+- whether PF is running and BSDRunner's DNS rules are loaded;
+- whether the temporary Network DNS exception is closed or names specific DHCP-provided resolvers;
+- packet counters for blocked application bypasses, Unbound's permitted plain-DNS fallback, and temporary captive-portal traffic;
+- per-jail DNS policies and their permitted resolvers.
+
+Choose **Test Protection** for an on-demand end-to-end check. It verifies that the local resolver answers, a direct application lookup to `8.8.8.8:53` is rejected, DNSSEC accepts a valid signed response and rejects a deliberately broken one, and public forwarding is configured for DoT. During intentional Network DNS mode, the result identifies the narrowly scoped temporary exception instead of claiming every direct DNS request is blocked.
+
+The [Firewall](Firewall) app owns the **Block plain DNS bypasses** setting. Change and apply that policy there; use this tab to inspect and verify the live result.
+
 ## Captive-portal workflow
 
 1. Choose **Network DNS** and confirm.
@@ -50,6 +74,10 @@ Enter a hostname such as `freebsd.org` and choose **Test**. The result area show
 3. Choose **Local Cache** and confirm.
 4. Run a lookup test.
 
-Network DNS is intentionally a temporary escape hatch; returning to Local Cache restores BSDRunner's normal resolver model.
+Network DNS is intentionally a temporary escape hatch. When DNS leak protection is active, BSDRunner permits port 53 only to the resolvers learned from the current network. Returning to Local Cache restores the localhost resolver, empties that PF exception table, and removes its existing states.
+
+## Security boundary
+
+The managed PF policy blocks ordinary TCP and UDP DNS on port 53 when an application tries to bypass local Unbound. It still permits Unbound itself to use plain DNS when **Plain DNS** is selected, preserving usability on networks that block port 853. It does not attempt to identify or block application-managed DNS-over-HTTPS on port 443 or DNS-over-QUIC on UDP port 853; those share encrypted transports with ordinary web and QUIC traffic.
 
 Back to the [BSDRunner Apps](BSDRunner-Apps) overview.
