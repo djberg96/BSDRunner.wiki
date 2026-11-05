@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Apps overview](BSDRunner-Apps)
+- [Themes gallery](Themes)
 
 ### App guides
 

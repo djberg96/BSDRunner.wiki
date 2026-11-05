@@ -39,6 +39,14 @@ The Overview tab explains the active resolution path:
 
 Local router zones remain separate from public forwarding. Enabling encrypted forwarding uses certificate-verified public resolvers while retaining local-network routing where configured.
 
+### One authoritative root forwarder
+
+BSDRunner uses FreeBSD's native `local_unbound_tls` and `local_unbound_forwarders` settings. Running the setup path generates one root forwarding zone in `/var/unbound/forward.conf`; TLS mode points that zone at the Cloudflare and Google endpoints on port 853 and verifies their certificates with `/etc/ssl/cert.pem`.
+
+The public forwarders are static, so a DHCP renewal cannot replace encrypted forwarding with the current network's resolver. Network-provided DNS remains available through the explicit **Network DNS** travel action.
+
+Older BSDRunner versions wrote an additional root zone to `/var/unbound/conf.d/public-forwarders.conf`. On the first **Encrypt DNS** or **Plain DNS** action, the current backend preserves that managed file with a `.bsdrunner-legacy` suffix and removes it from the active include path. Configuration validation also treats duplicate-zone diagnostics as failures even if Unbound's checker exits successfully.
+
 ## Lookup Test panel
 
 Enter a hostname such as `freebsd.org` and choose **Test**. The result area shows the resolver command output or the most recent action message. This is the quickest way to distinguish “the service is running” from “lookups actually work.”
@@ -72,9 +80,10 @@ The [Firewall](Firewall) app owns the **Block plain DNS bypasses** setting. Chan
 1. Choose **Network DNS** and confirm.
 2. Complete the portal login in a browser.
 3. Choose **Local Cache** and confirm.
-4. Run a lookup test.
+4. Confirm that the Overview tab shows the single expected root forwarder and its TLS badge.
+5. Run a lookup test, then use **Test Protection** for the end-to-end check.
 
-Network DNS is intentionally a temporary escape hatch. When DNS leak protection is active, BSDRunner permits port 53 only to the resolvers learned from the current network. Returning to Local Cache restores the localhost resolver, empties that PF exception table, and removes its existing states.
+Network DNS is intentionally a temporary escape hatch. When DNS leak protection is active, BSDRunner permits port 53 only to the resolvers learned from the current network. Returning to Local Cache restores the localhost resolver and the persisted Plain/TLS forwarding choice, empties that PF exception table, and removes its existing states.
 
 ## Security boundary
 

@@ -24,7 +24,15 @@ The Help dialog explains capability labels found in scan results, including RSN/
 
 Filter scan results by All, 2.4 GHz, 5 GHz, or Hotspots. Rows show SSID, BSSID, channel, band, signal, and pin state. Selecting an access point opens the join flow; **Join Other** permits manual SSID entry.
 
+When several access points advertise the same SSID, BSDRunner collapses them into one summary row instead of repeating the name down the entire list. The summary shows the AP count, channel spread, band coverage, and strongest observed signal. Select the summary to expand or collapse its individual BSSID rows; joining and pinning still happen on those precise child rows. Unique SSIDs remain ordinary rows, and the band filters continue to count physical access points rather than group headings.
+
 Pinning associates a saved profile with a specific BSSID when a stable access point matters. Hover help explains whether a row or SSID is already pinned. The join dialog keeps SSID/BSSID context visible and collects the network password only for the requested connection action.
+
+## Waybar network indicator
+
+Hover the wireless icon in Waybar for the full SSID, interface, band, channel, and IPv4 address. SSIDs containing spaces or markup characters such as `&` are preserved and escaped for GTK/Pango, so a name such as `Comfort Inn & Suites` appears exactly as advertised.
+
+Select the icon for network actions. Right-click it for the more disruptive wireless-recovery path.
 
 ## Right-side tabs
 

@@ -3,6 +3,7 @@
 Welcome to the BSDRunner wiki.
 
 - [BSDRunner Apps](BSDRunner-Apps) — visual overview and entry point for the custom desktop tools
+- [Themes](Themes) — visual gallery of the Default, Haas-Bioroid, Jinteki, NBN, and Weyland identities
 
 ## Under the hood
 
@@ -19,6 +20,7 @@ BSDRunner aims to be a small, composable Wayland desktop with a strong visual id
 ## App guides
 
 - [Welcome and Themes](Welcome-and-Themes)
+- [Themes gallery](Themes)
 - [App Launcher](App-Launcher)
 - [Battery](Battery)
 - [Files](Files)

@@ -14,6 +14,8 @@ The welcome screen is the desktop's starting point: switch themes, open common a
 
 ![BSDRunner welcome screen with theme choices and quick actions](images/apps/welcome.png)
 
+The separate [Themes](Themes) gallery previews every bundled corporate identity and explains what changes across the desktop.
+
 ## App launcher and battery controls
 
 The compact app launcher exposes BSDRunner tools alongside frequently used desktop applications. The battery popover shows charge state and lets the user choose the low-battery alert threshold.

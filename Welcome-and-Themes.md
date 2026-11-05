@@ -16,6 +16,8 @@ The circular selectors switch between Default, Jinteki, Haas-Bioroid, NBN, and W
 
 Themes affect the shared Quickshell palette and the wider desktop integration described in the repository's theme documentation. They are visual choices, not separate user profiles, and do not alter application data.
 
+See the [Themes](Themes) gallery for wallpaper previews, palettes, theme coverage, and command-line switching instructions.
+
 ## Action cards
 
 - **Open Terminal** launches Kitty.
