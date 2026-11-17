@@ -19,7 +19,7 @@ Running the launcher again toggles the existing panel closed. Selecting an entry
 - **DNS Cache** — local Unbound state, resolver selection, and lookup testing.
 - **Network** — Wi-Fi scanning, recovery, diagnostics, tools, and printer discovery.
 - **ZFS** — pool health, datasets, and snapshots.
-- **Jails** — native and Bastille jail inventory and guarded management.
+- **Jails** — Blackship service-jail creation and guarded management, with native and Bastille compatibility.
 - **Firefox** — the web browser.
 
 Memory and Battery are opened from their corresponding Waybar status modules rather than duplicated here. Welcome, key bindings, and the power menu also have direct desktop entry points.

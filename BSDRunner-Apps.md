@@ -64,17 +64,19 @@ The PF application turns a desktop-oriented ruleset into readable controls for o
 
 ## [Jails](Jails)
 
-The beginner-focused Jails app presents native and Bastille jails as a readable inventory, explains the storage/userland/network/config/lifecycle model, and keeps guarded management actions close to the selected jail.
+The beginner-focused Jails app presents services rather than raw jail machinery. New Blank FreeBSD, nginx, PostgreSQL, and experimental CPU-only Ollama jails use Blackship 0.5.0+, while existing Bastille and native jails remain visible and operable without migration.
 
-This demo inventory intentionally mixes existing native jails (`web` and `postgres`) with a Bastille-managed jail (`build`). BSDRunner can discover native jails and expose basic lifecycle actions for them, but the guided **Create Basic Jail** workflow requires Bastille; it does not create native jails when Bastille is absent.
+The read-only demo inventory shows a healthy nginx service, a stopped PostgreSQL service, and an external Bastille jail. Selected services expose understandable state, health, resource use, boot behavior, networking, and guarded lifecycle actions; JIDs, manifests, datasets, and runtime names stay in Technical details.
 
 ![BSDRunner Jails inventory and beginner map](images/apps/jails-overview.png)
 
-The guided creation flow walks through Bastille storage, the FreeBSD userland and jail type, networking, configuration, and final lifecycle confirmation. Existing Bastille jails can also receive explicit outbound policies, port forwards, and allowlisted service management; the service view recognizes an existing host-to-jail mapping instead of suggesting a duplicate.
+The guided creation flow reviews Blackship project storage, FreeBSD userland, a route-safe private network, service configuration, and exact lifecycle operations before typed confirmation. Per-jail controls include recommended or custom RCTL ceilings, explicit outbound policy and port exposure, temporary read-only source folders, autostart, console access, and stop-first permanent deletion.
 
-| Guided jail creation | Port forwarding and nginx management |
+| Guided Blackship creation | Resource limits |
 | --- | --- |
-| ![BSDRunner guided basic-jail creation wizard](images/apps/jails-wizard.png) | ![BSDRunner Jails port forwarding and nginx service controls](images/apps/jails-services.png) |
+| ![BSDRunner Blackship service-jail creation workflow](images/apps/jails-wizard.png) | ![BSDRunner Blackship resource-limit editor](images/apps/jails-resources.png) |
+
+![BSDRunner read-only source-folder attachment](images/apps/jails-sources.png)
 
 ## [ZFS](ZFS)
 

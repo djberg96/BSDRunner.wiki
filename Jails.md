@@ -1,10 +1,10 @@
 # Jails
 
-The Jails app is a beginner-focused control surface for learning and operating FreeBSD jails. It inventories native and Bastille-managed jails, explains the five-part creation model, and exposes narrowly guarded management actions.
+The Jails app presents FreeBSD jails as understandable services instead of asking a beginner to start with JIDs, manifests, datasets, and firewall syntax. New service jails are managed by [Blackship](https://github.com/seuros/blackship) 0.5.0 or newer. Existing native and Bastille jails remain visible and operable without migration.
 
 ![BSDRunner Jails inventory and beginner map](images/apps/jails-overview.png)
 
-The screenshot uses demo data: `web` and `postgres` are existing native jails, while `build` is Bastille-managed. BSDRunner discovers native jails but its guided creation workflow currently requires Bastille.
+The screenshot uses read-only demo data: a healthy nginx service, a stopped PostgreSQL service, and an external Bastille jail. A selected service shows its purpose, private address, health, current resource use, boot behavior, outbound policy, port exposure, and state-aware actions. Low-level details stay behind **Show technical details**.
 
 ## Open it
 
@@ -14,82 +14,119 @@ Choose **Jails** in the App Launcher or run:
 sh ~/.config/bsdrunner/scripts/bsdrunner-jails.sh
 ```
 
-Explore safely with the bundled read-only fixture:
+Explore the complete workflow without changing the host:
 
 ```sh
 sh ~/.config/bsdrunner/scripts/bsdrunner-jails.sh --demo
 ```
 
-## Inventory and Beginner Map
+Demo mode permits previews but rejects lifecycle, networking, creation, and other mutations.
 
-The left inventory merges running jails reported by `jls`, configured native jails from `jail.conf`, and Bastille inventory. A row reports backend, state, and address. Selecting it fills the detail panel.
+## Understand the main screen
 
-The Beginner Map explains the model used by the creation wizard:
+The left inventory combines:
 
-1. **Storage** — a filesystem root, normally on ZFS.
-2. **Userland** — a fetched FreeBSD release or base tree.
-3. **Network** — a non-overlapping jail address plus loopback, PF NAT, and anchors.
-4. **Config** — name, hostname, address, and startup behavior.
-5. **Lifecycle** — start, stop, restart, and console after creation.
+- BSDRunner-managed Blackship services
+- existing Bastille jails, labeled **Managed by Bastille**
+- native jails, labeled **External**
 
-Hide the map when more width is useful for management controls.
+Running, stopped, healthy, and incomplete states are reported independently. BSDRunner uses the friendly manifest service name as the primary identity and keeps Blackship's runtime name in Technical details.
 
-## Selected-jail panel
+The Beginner Map explains the five pieces behind every jail:
 
-The metadata cards show JID, address, hostname, autostart, release, and root path. Below them:
+1. **Storage** — an isolated filesystem root, normally on ZFS.
+2. **Userland** — a compatible FreeBSD release.
+3. **Network** — a private address, loopback interface, NAT, DNS, and policy.
+4. **Config** — name, hostname, packages, health checks, and boot behavior.
+5. **Lifecycle** — preview, create, start, stop, restart, console, and removal.
 
-- **Outbound policy** chooses Internet only, LAN + Internet, or No outbound for a Bastille jail.
-- **Port forwarding** maps a unique host TCP/UDP port to a jail port and lists removable mappings.
-- **Simple services** currently manages allowlisted nginx installation, runtime state, boot state, and exposure. A stopped jail dims service actions and says **Start jail first**.
-- **Actions** provides state-aware jail Start, Stop, Restart, and Console controls.
+Choose **Hide Map** when you want the action buttons and Technical details beside the selected jail.
 
-Service state and jail state are separate. **Stop nginx** leaves the jail running. **Stop** in Actions shuts down the jail. Likewise, installing or starting nginx never publishes a port automatically.
+## Create a service jail
 
-An existing mapping such as `host :8080 → nginx :80` appears in the service card instead of suggesting a duplicate.
+![BSDRunner Blackship service-jail creation workflow](images/apps/jails-wizard.png)
 
-## Create Basic Jail wizard
+The **Create** view begins with a checklist: install Blackship, select storage, create the private network, and pick a starter. BSDRunner owns one Blackship project:
 
-![BSDRunner guided basic-jail creation wizard](images/apps/jails-wizard.png)
+- manifest: `/usr/local/etc/bsdrunner/blackship.toml`
+- state: `/var/db/bsdrunner/blackship`
+- dataset: `POOL/bsdrunner/blackship`
+- network: `bsdrunner` on `blackship0`
 
-### Storage
+The guided installer verifies the official FreeBSD amd64 Blackship binary before installing it and never downgrades a compatible newer version. Candidate manifests and generated Jailfiles are validated before root-owned files are replaced.
 
-Select an existing ZFS pool and review the conventional `POOL/bastille` target. If needed, the guarded setup configures Bastille storage only; it does not run the broad all-in-one Bastille setup.
+The five review steps show the selected pool, release, route-safe private address, packages, ports, outbound policy, resource guidance, autostart choice, and exact Blackship operations. Defaults are private networking, no automatic inbound exposure, and autostart off. Final creation requires typed confirmation.
 
-### Userland
+### Starter services
 
-Choose a host-matched or bootstrapped FreeBSD release and select **Thick** or **Thin**. Thick gives the jail an independent userland copy and is the beginner default. Thin shares Bastille's base layout.
+| Starter | What BSDRunner prepares |
+| --- | --- |
+| **Blank FreeBSD** | A clean learning or build-your-own jail. The user must provide its name. |
+| **nginx web server** | `nginx-lite`, a BSDRunner welcome page, service enablement, and an HTTP health check. |
+| **PostgreSQL database** | PostgreSQL 18 when available, otherwise 17; private `appdb` and `app` credentials; no automatic port 5432 exposure. |
+| **Ollama · Experimental** | An amd64, CPU-only private API with Vulkan disabled, no models downloaded, cloud features disabled, and a 32K context window. |
 
-### Network
+Preset names begin with `nginx_1`, `postgres_1`, or `ollama_1` and increment when needed. They remain editable.
 
-Review the detected uplink, proposed jail address, route-overlap checks, Bastille loopback, PF NAT, and anchors. The suggested address is revalidated immediately before creation. Network setup requires exact typed confirmation.
+Ollama requires at least 8 GiB of host RAM, 20 GiB of free storage before models, and working RCTL enforcement. Its memory ceiling defaults to 75% of host RAM. GPU passthrough and model management are outside this workflow.
 
-### Config
+If provisioning stops partway through, BSDRunner keeps the manifest entry and completed data, marks the service **Setup incomplete**, and offers Retry or Console instead of silently discarding work.
 
-Choose a unique jail name, autostart behavior, and outbound policy. Internet only is the recommended default; LAN + Internet broadens reachability, while No outbound blocks new IPv4 connections from the jail.
+## Resource limits
 
-### Lifecycle
+![BSDRunner Blackship resource-limit editor](images/apps/jails-resources.png)
 
-Review the exact bootstrap, create, DNS-copy, and policy plan. Type the jail name to confirm. A missing release is bootstrapped first; an existing release skips that download. DNS is copied from a reachable host resolver so loopback-only host DNS does not break package access inside the jail.
+Every managed Blackship jail has a beginner-oriented **Resource limits** action:
 
-## Tutorial: publish nginx safely
+- **No limits** removes BSDRunner-managed ceilings where the starter permits it.
+- **Recommended** selects a practical profile for that service.
+- **Custom** accepts memory, CPU-core, and process ceilings.
 
-![BSDRunner Jails port forwarding and nginx service controls](images/apps/jails-services.png)
+These values are maximums, not reservations. Unused CPU and memory remain available to the rest of the host. Custom input is checked against physical RAM and online CPUs. A running jail receives the change without a restart through Blackship Eva; a failed live update restores the previous manifest. Advanced Blackship resource tables remain read-only so the simplified editor cannot erase settings it does not understand.
 
-1. Start the Bastille jail.
-2. In Simple services, choose **Install + start** and confirm.
-3. Verify nginx is Running and optionally enable it at boot.
-4. In Port forwarding, choose TCP, a free host port such as 8080, and jail port 80.
-5. Confirm the PF change.
-6. Test `http://HOST_ADDRESS:8080` from another machine.
+## Attach a source folder
 
-The mapping means traffic arriving at host port 8080 is redirected to nginx on port 80 inside the jail. Removing the mapping does not stop nginx; stopping nginx does not remove the mapping.
+![BSDRunner read-only source-folder attachment](images/apps/jails-sources.png)
 
-## Native versus Bastille scope
+A running managed jail can receive temporary access to one selected host directory:
 
-Native jails can appear in inventory and receive state-appropriate lifecycle actions. Guided creation, per-jail outbound policy, port forwarding, and simple-service management are currently Bastille workflows. If Bastille is absent, the wizard explains the missing prerequisite rather than silently creating a native jail.
+- the source must be an existing directory below the user's home directory
+- the entire home directory and paths outside it are rejected
+- the destination is one direct child such as `/workspace/sys-admin`
+- the nullfs mount is verified as read-only, `nosuid`, and `noexec`
+- stop, restart, deletion, or the explicit Detach action removes the mount
+- detaching never deletes or changes the host folder
+
+This is useful for a coding tool inside an Ollama jail. Ollama itself is a model server, not a file-reading agent: a separate tool such as Pi or Codex must read the files and send relevant content to the model.
+
+## Day-to-day management
+
+Managed jail actions include:
+
+- **Start**, **Stop**, **Restart**, and **Console**
+- health and resource summaries
+- autostart through a small BSDRunner rc service
+- a read-only canonical manifest viewer
+- confirmed outbound policies: Internet only, LAN + Internet, or No outbound
+- explicit TCP/UDP port forwarding, never automatic exposure
+- source-folder attachment and resource limits
+
+Autostart is stored as a Blackship manifest tag. The rc service is enabled only while at least one managed jail requests it, restores networking at boot, and lets Blackship reconcile tagged services and their dependencies in order.
+
+### Permanent deletion
+
+Deletion lives in **Technical details → Danger zone**, away from ordinary Stop controls. BSDRunner shows the jail root and data at risk, requires the exact service name, and refuses to force-delete a running jail. It offers a clean stop first.
+
+A confirmed removal asks Blackship to remove the jail filesystem and associated ZFS storage, then removes BSDRunner-owned manifest, build-context, autostart, policy, and port-forward records. It does not remove Blackship, FreeBSD, shared releases, other jails, or attached host folders. There is no undo, so back up service data first.
+
+## Existing Bastille and native jails
+
+BSDRunner does not automatically migrate legacy jails. Native and Bastille rows keep their guarded lifecycle actions. Bastille jails additionally retain outbound-policy, port-forward, and allowlisted nginx service controls. New presets and the richer managed-service actions use Blackship.
 
 ## Safety model
 
-Creation, storage, networking, policy, forwarding, and service actions validate live state and require confirmation. Demo mode rejects mutations. The service backend accepts only allowlisted service names and verbs; it is not an arbitrary command runner. Partial success—such as a completed release bootstrap followed by failed creation—is reported explicitly.
+BSDRunner validates names, addresses, routes, manifests, Jailfiles, mounts, and live jail identity before mutation. Installer checksums, exact confirmations, narrow privilege escalation, PF syntax checks, atomic file replacement, and explicit partial-failure reporting are used throughout. Demo mode is read-only.
+
+For implementation details and backend commands, see the repository's [Jails documentation](https://github.com/djberg96/BSDRunner/blob/main/docs/jails.md). For a command-line walkthrough of an isolated local-AI jail, see [Running AI Securely in a FreeBSD Jail](https://github.com/djberg96/BSDRunner/blob/main/docs/secure-ai-in-a-freebsd-jail.md).
 
 Back to the [BSDRunner Apps](BSDRunner-Apps) overview.
