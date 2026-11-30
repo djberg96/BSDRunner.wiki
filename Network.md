@@ -18,6 +18,8 @@ sh ~/.config/bsdrunner/scripts/bsdrunner-network.sh
 
 The status header summarizes the active interface and connection state. Adjacent cells show IPv4 address, default gateway, BSSID, channel, and band. **Refresh** rereads state, **Rescan** requests a new wireless scan, and **Restart Wi-Fi** performs the deliberately more disruptive recovery action.
 
+Hover the information icon beside the interface name to see Wi-Fi link details. The **Bluetooth: Visible/Hidden** button controls whether the available Bluetooth controller is discoverable by nearby devices; it does not turn the radio off or guarantee pairing.
+
 The Help dialog explains capability labels found in scan results, including RSN/WPA, HT/VHT/HE, WME, BSSLOAD, WPS, and related 802.11 terms.
 
 ## Access Points panel
@@ -26,7 +28,11 @@ Filter scan results by All, 2.4 GHz, 5 GHz, or Hotspots. Rows show SSID, BSSID, 
 
 When several access points advertise the same SSID, BSDRunner collapses them into one summary row instead of repeating the name down the entire list. The summary shows the AP count, channel spread, band coverage, and strongest observed signal. Select the summary to expand or collapse its individual BSSID rows; joining and pinning still happen on those precise child rows. Unique SSIDs remain ordinary rows, and the band filters continue to count physical access points rather than group headings.
 
-Pinning associates a saved profile with a specific BSSID when a stable access point matters. Hover help explains whether a row or SSID is already pinned. The join dialog keeps SSID/BSSID context visible and collects the network password only for the requested connection action.
+Pinning associates a saved profile with a specific BSSID when a stable access point matters. Hover help explains whether a row or SSID is already pinned. The join dialog keeps SSID/BSSID context visible and collects the network password only for the requested connection action. Joining a specific access-point row tries that BSSID first, then restores the profile’s previous roaming setting. Band tabs filter the scan list; they do not permanently lock a network to one band.
+
+A connection can succeed even when the profile cannot be saved. If the status reports a save failure, the new profile may disappear when the Wi-Fi service restarts. Profile saving depends on the local `wpa_supplicant` configuration; do not assume credentials were persisted just because the connection works.
+
+On a configured ThinkPad, F10 and F11 can switch to an iPhone hotspot and return to the previous network after confirmation. See [Function Keys](Function-Keys#hotspot-shortcuts) for prerequisites and recovery behavior.
 
 ## Waybar network indicator
 

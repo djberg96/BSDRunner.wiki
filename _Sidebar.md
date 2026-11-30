@@ -7,6 +7,8 @@
 ### App guides
 
 - [Welcome and Themes](Welcome-and-Themes)
+- [Settings](Settings)
+- [Function Keys](Function-Keys)
 - [App Launcher](App-Launcher)
 - [Battery](Battery)
 - [Files](Files)

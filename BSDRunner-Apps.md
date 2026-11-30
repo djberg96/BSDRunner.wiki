@@ -16,6 +16,10 @@ The welcome screen is the desktop's starting point: switch themes, open common a
 
 The separate [Themes](Themes) gallery previews every bundled corporate identity and explains what changes across the desktop.
 
+## [Settings](Settings)
+
+Settings provides theme and brightness controls, a keyboard shortcut reference, system information, and links to the other BSDRunner management panels. The [Function Keys](Function-Keys) guide covers the tested ThinkPad-specific mappings.
+
 ## App launcher and battery controls
 
 The compact app launcher exposes BSDRunner tools alongside frequently used desktop applications. The battery popover shows charge state and lets the user choose the low-battery alert threshold.

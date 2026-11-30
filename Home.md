@@ -20,6 +20,8 @@ BSDRunner aims to be a small, composable Wayland desktop with a strong visual id
 ## App guides
 
 - [Welcome and Themes](Welcome-and-Themes)
+- [Settings](Settings)
+- [Function Keys](Function-Keys)
 - [Themes gallery](Themes)
 - [App Launcher](App-Launcher)
 - [Battery](Battery)
