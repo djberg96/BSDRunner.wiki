@@ -60,6 +60,12 @@ The network center combines Wi-Fi status and recovery, access-point scanning, di
 
 ![BSDRunner network center](images/apps/network.png)
 
+## [WireGuard VPN](WireGuard-VPN)
+
+Manage WireGuard profiles, inspect connection and DNS status, and optionally arm the session-only PF kill switch. The [WireGuard guide](WireGuard-VPN) explains the controls and their limits.
+
+![BSDRunner WireGuard panel with private details obscured](images/apps/wireguard.png)
+
 ## [Firewall](Firewall)
 
 The PF application turns a desktop-oriented ruleset into readable controls for outbound access, unsolicited inbound blocking, diagnostics, IPv6 essentials, DHCP, local discovery, logging, and other protections. Changes are validated and confirmation-gated.

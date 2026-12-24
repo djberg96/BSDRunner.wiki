@@ -30,6 +30,7 @@ BSDRunner aims to be a small, composable Wayland desktop with a strong visual id
 - [Memory](Memory)
 - [DNS Cache](DNS-Cache)
 - [Network](Network)
+- [WireGuard VPN](WireGuard-VPN)
 - [Firewall](Firewall)
 - [Jails](Jails)
 - [ZFS](ZFS)

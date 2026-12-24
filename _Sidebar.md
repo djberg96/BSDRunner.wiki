@@ -16,6 +16,7 @@
 - [Memory](Memory)
 - [DNS Cache](DNS-Cache)
 - [Network](Network)
+- [WireGuard VPN](WireGuard-VPN)
 - [Firewall](Firewall)
 - [Jails](Jails)
 - [ZFS](ZFS)
